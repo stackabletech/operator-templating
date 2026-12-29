@@ -5,8 +5,9 @@ name: Integration Test (Profile + Schedule)
 
 on:
   schedule:
-    # At 04:00 on Sunday. See: https://crontab.guru/#0_4_*_*_0
-    - cron: "0 4 * * 0"
+    # On Sunday, at 01:00, 04:00, 07:00 or 10:00 UTC depending on the operator.
+    # Spread out because clusters often fail to start in time when all operators start at once.
+    - cron: "0 {[ operator_index % 4 * 3 + 1 }] * * 0"
   workflow_dispatch:
     inputs:
       test-profile:
