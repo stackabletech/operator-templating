@@ -3,3 +3,8 @@ self-hosted-runner:
   # Ubicloud machines we are using
   labels:
     - ubicloud-standard-8-arm
+paths:
+  template/.github/workflows/integration-test-profile.yaml.j2:
+    ignore:
+      # The hour is filled in when the template is rendered.
+      - 'invalid CRON format "0 \{\['
